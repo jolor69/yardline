@@ -3,6 +3,10 @@ export interface Env {
   ASSETS: Fetcher;
   PHOTOS: R2Bucket;
   OPENROUTER_API_KEY: string;
+  // Sign in with Google (off until both are set); GOOGLE_TOKEN_URL_DEV only for local end-to-end tests
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  GOOGLE_TOKEN_URL_DEV?: string;
   RESEND_API_KEY: string;
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_WEBHOOK_SECRET: string;
