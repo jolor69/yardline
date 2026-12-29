@@ -163,6 +163,7 @@ main {
 
 .google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; text-decoration: none; }
 .google-btn.is-hidden { display: none; }
+.g-top.is-hidden { display: none; }
 .gerr { color: var(--color-danger, #b42318); background: #fef3f2; border-radius: 8px; padding: 10px 12px; margin: 0 0 var(--space-md); font-size: var(--text-sm); }
 .gerr:empty { display: none; }
 .telegram-hint { text-align: center; margin: var(--space-2xs) 0 0; }
@@ -255,6 +256,11 @@ main {
     <p class="sub" data-i18n="login.subtitle">Sign in to your Yardline account</p>
     <p class="gerr" id="gerr" role="alert"></p>
 
+    <div class="g-top is-hidden">
+      <a class="btn btn--full google-btn is-hidden" href="/api/auth/google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="login.google">Log in with Google</span></a>
+      <div class="login-divider" role="separator"><span data-i18n="login.or">or</span></div>
+    </div>
+
     <form id="login-form">
       <div class="field">
         <label for="email" data-i18n="login.email">Email</label>
@@ -275,7 +281,6 @@ main {
 
     <button class="btn btn--outline btn--full" id="telegram-login-btn" type="button" data-i18n="login.telegram.button">Log in with phone number</button>
     <p class="sub telegram-hint" data-i18n="login.telegram.hint">We'll confirm it's you via Telegram — no password needed.</p>
-    <a class="btn btn--full google-btn is-hidden" href="/api/auth/google" style="margin-top: var(--space-md);"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="login.google">Log in with Google</span></a>
 
     <div class="form-footer">
       <p data-i18n="login.noAccount">Don't have an account? <a href="/get-started" data-i18n="login.signup">Sign up</a></p>
@@ -539,7 +544,7 @@ main {
       history.replaceState(null, "", location.pathname);
     }
     fetch("/api/auth/options").then(function (r) { return r.json(); }).then(function (o) {
-      if (o && o.google) document.querySelectorAll(".google-btn").forEach(function (b) { b.classList.remove("is-hidden"); });
+      if (o && o.google) document.querySelectorAll(".g-top, .google-btn").forEach(function (b) { b.classList.remove("is-hidden"); });
     }).catch(function () {});
   })();
 
